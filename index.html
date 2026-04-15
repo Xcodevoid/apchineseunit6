@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AP Chinese Units 5 & 6 Study Review</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="script.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#C41E3A',
+                        secondary: '#FFD700',
+                        neutral: '#F5F5F5',
+                        dark: '#1A1A1A'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .card-shadow {
+                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.07);
+            }
+            .flip-card {
+                perspective: 1000px;
+            }
+            .flip-card-inner {
+                transition: transform 0.6s;
+                transform-style: preserve-3d;
+            }
+            .flip-card.flipped .flip-card-inner {
+                transform: rotateY(180deg);
+            }
+            .flip-card-front, .flip-card-back {
+                -webkit-backface-visibility: hidden;
+                backface-visibility: hidden;
+            }
+            .flip-card-back {
+                transform: rotateY(180deg);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-red-50 via-amber-50 to-yellow-50 min-h-screen" style="background-image: url('https://images.unsplash.com/photo-1508804185872-d7badad00f7d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2073&q=80'); background-size: cover; background-attachment: fixed; background-position: center; background-blend-mode: overlay; background-color: rgba(255,255,255,0.92);">
+    <!-- Navigation -->
+    <nav class="bg-primary text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold">📚 AP Chinese Units 5 & 6</span>
+                </div>
+                <div class="flex space-x-4 items-center">
+                    <button onclick="showSection('home')" class="px-3 py-2 rounded-md hover:bg-red-700 transition">Home</button>
+                    <button onclick="showSection('review')" class="px-3 py-2 rounded-md hover:bg-red-700 transition">Review</button>
+                    <button onclick="showSection('vocab')" class="px-3 py-2 rounded-md hover:bg-red-700 transition">Vocab</button>
+                    <button onclick="showSection('flashcards')" class="px-3 py-2 rounded-md hover:bg-red-700 transition">Flashcards</button>
+                    <button onclick="showSection('quiz')" class="px-3 py-2 rounded-md hover:bg-red-700 transition">Quiz</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Home Section -->
+        <section id="home" class="section">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-bold text-primary mb-4">AP Chinese Units 5 & 6 Review</h1>
+                <p class="text-xl text-gray-600">Complete Study Guide for Unit 5 & Unit 6</p>
+                <p class="text-gray-500 mt-2">Total: 294 Vocabulary Words • 7 Topics • Full Practice Quiz</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div onclick="showSection('review')" class="bg-white rounded-xl p-6 card-shadow cursor-pointer hover:scale-105 transition">
+                    <div class="text-4xl mb-3">📖</div>
+                    <h3 class="text-xl font-bold mb-2">Content Review</h3>
+                    <p class="text-gray-600">Full topic summaries with key points</p>
+                </div>
+                
+                <div onclick="showSection('vocab')" class="bg-white rounded-xl p-6 card-shadow cursor-pointer hover:scale-105 transition">
+                    <div class="text-4xl mb-3">📝</div>
+                    <h3 class="text-xl font-bold mb-2">Vocabulary</h3>
+                    <p class="text-gray-600">Complete word lists with pinyin</p>
+                </div>
+                
+                <div onclick="showSection('flashcards')" class="bg-white rounded-xl p-6 card-shadow cursor-pointer hover:scale-105 transition">
+                    <div class="text-4xl mb-3">🎴</div>
+                    <h3 class="text-xl font-bold mb-2">Flashcards</h3>
+                    <p class="text-gray-600">Practice with interactive flashcards</p>
+                </div>
+                
+                <div onclick="showSection('quiz')" class="bg-white rounded-xl p-6 card-shadow cursor-pointer hover:scale-105 transition">
+                    <div class="text-4xl mb-3">🧠</div>
+                    <h3 class="text-xl font-bold mb-2">Self Quiz</h3>
+                    <p class="text-gray-600">Test yourself before the exam</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl p-8 card-shadow">
+                <h2 class="text-2xl font-bold mb-6">Study Progress</h2>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div>
+                        <p class="font-medium">Words Mastered</p>
+                        <p class="text-3xl font-bold text-primary" id="masteredCount">0</p>
+                    </div>
+                    <div>
+                        <p class="font-medium">Quiz Score</p>
+                        <p class="text-3xl font-bold text-primary" id="quizScore">-</p>
+                    </div>
+                    <div>
+                        <p class="font-medium">Study Time</p>
+                        <p class="text-3xl font-bold text-primary" id="studyTime">0:00</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Review Section -->
+        <section id="review" class="section hidden">
+            <h1 class="text-3xl font-bold mb-8">📖 Content Review</h1>
+            
+            <div class="space-y-8">
+                <!-- Topic 1A -->
+                <div class="bg-white rounded-xl p-6 card-shadow">
+                    <h2 class="text-2xl font-bold mb-4 text-primary">Unit 5 Topic 1A — 春节的习俗 (Spring Festival Customs)</h2>
+                    
+                    <div class="space-y-4">
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">节前准备 (Pre-Festival)</h3>
+                            <p>Starting two weeks before, people stock up on "年货" — food, decorations, spring couplets, and gifts.</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">腊月二十三 "小年"</h3>
+                            <p>People offer sacrifices to the kitchen god (祭灶神) and put up candy (灶糖) to "sweeten" his report to heaven.</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">腊月二十四 "扫尘日"</h3>
+                            <p>Big household cleaning to sweep out bad luck — 辞旧迎新.</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">腊月二十八–三十</h3>
+                            <p>Families paste red decorations, spring couplets, and door gods (年红). The "福" character is often hung upside down (倒), a pun meaning "福到了."</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">除夕 (New Year's Eve)</h3>
+                            <p>Family reunion dinner (年夜饭). Northerners eat dumplings (饺子, shaped like 元宝 = wealth); Southerners eat 汤圆. Chicken (鸡 = 吉利) and fish (鱼 = 年年有余) are must-haves. Families stay up for 守岁 and count down together.</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">大年初一</h3>
+                            <p>Children bow to elders (拜年), receive 压岁钱 in red envelopes. From Day 2 onward, families visit relatives and friends (走亲访友).</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">正月十五 元宵节</h3>
+                            <p>Eating 元宵, lantern viewing, lantern riddles, dragon/lion dances — marks the official end of the Spring Festival.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Topic 1B -->
+                <div class="bg-white rounded-xl p-6 card-shadow">
+                    <h2 class="text-2xl font-bold mb-4 text-primary">Unit 5 Topic 1B — 年的故事 (The Story of "Nian")</h2>
+                    
+                    <div class="space-y-4">
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">The Legend</h3>
+                            <p>A fearsome monster called "年" (Nián) had horns, was extremely ferocious, and lived in the sea. Every 365 days it would come ashore to eat livestock and even people. Villagers would flee into the mountains in terror.</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">The Immortal</h3>
+                            <p>One winter, a begging old man arrived at the village while everyone was fleeing. A kind-hearted old woman took pity on him. The old man said he could deal with "年" — he was actually an immortal (神仙) sent to help the villagers.</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">✅ Nian is afraid of 3 things:</h3>
+                            <ul class="list-disc ml-6 space-y-1">
+                                <li>Red color</li>
+                                <li>Fire / Bright light</li>
+                                <li>Loud noises</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">Modern Customs</h3>
+                            <p>Every New Year's Eve, every household pastes spring couplets, hangs red lanterns, sets off firecrackers, and stays up (守岁). On New Year's Day they visit relatives, congratulating each other on having survived "年."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Topic 2 -->
+                <div class="bg-white rounded-xl p-6 card-shadow">
+                    <h2 class="text-2xl font-bold mb-4 text-primary">Unit 5 Topic 2 — 乒乓球运动在中国 (Table Tennis in China)</h2>
+                    
+                    <div class="space-y-4">
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">History</h3>
+                            <p>Table tennis originated in England in the late 19th century, was introduced to China in the early 20th century, and by the 1950s became a 全民性 (universal/national) sport — China's "national ball."</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">✅ Why it became popular:</h3>
+                            <ul class="list-disc ml-6 space-y-1">
+                                <li>Equipment is cheap</li>
+                                <li>Conditions are not harsh - can play outdoors / small room</li>
+                                <li>No direct physical contact, all ages can play (5 to 80)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">Benefits</h3>
+                            <p>Improves immunity (免疫力), flexibility (灵活性), and reaction speed (反应); trains both attack (进攻) and defense (防守).</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">China's Rise</h3>
+                            <p>1959: 容国团 won China's first world championship. 1961: At the 26th World Table Tennis Championships in Beijing, China won both singles and team titles. China has dominated globally ever since.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Topic 3 -->
+                <div class="bg-white rounded-xl p-6 card-shadow">
+                    <h2 class="text-2xl font-bold mb-4 text-primary">Unit 5 Topic 3 — 万里长城 (The Great Wall)</h2>
+                    
+                    <div class="space-y-4">
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">Overview</h3>
+                            <p>The Great Wall (~6,700 km) stretches across northern China — a massive military structure, likened to a giant dragon on the vast land.</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">Spring & Autumn / Warring States Period</h3>
+                            <p>Feudal states built shorter walls along their borders for mutual defense — the earliest walls, each only tens of li long.</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">Qin Shi Huang</h3>
+                            <p>After unifying China, he connected and extended the walls to block northern invasions, using ~1 million laborers (1/20 of total population). Many ordinary people died during construction.</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">Ming Dynasty</h3>
+                            <p>Rebuilt extensively due to continued northern threats — total 12,000+ km. Most visible wall today is from the Ming.</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">Defense System</h3>
+                            <p>Thousands of beacon towers at highest points. Soldiers spotted enemies, lit fires relayed rapidly to military centers to take action immediately.</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">Badaling</h3>
+                            <p>Walls average 7m+ high, 5m+ wide — accommodates 5 horses or 10 people side by side. Famous "Hero Slope" bears the quote: 不到长城非好汉 ("You can't call yourself a hero without reaching the Great Wall").</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">Legacy</h3>
+                            <p>UNESCO World Heritage Site (1987). Represents China's spirit of self-improvement — a key symbol of Chinese civilization and national spirit.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Topic 4 -->
+                <div class="bg-white rounded-xl p-6 card-shadow">
+                    <h2 class="text-2xl font-bold mb-4 text-primary">Unit 5 Topic 4 — 麻婆豆腐 (Mapo Tofu)</h2>
+                    
+                    <div class="space-y-4">
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">Overview</h3>
+                            <p>One of Sichuan cuisine's most famous dishes, over 100 years old, deeply loved across China and the world.</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">Origin Story</h3>
+                            <p>In the Qing Dynasty, a pockmarked woman named 温巧巧 married oil shop owner Chen. People called her 陈麻婆. She and her husband lived modestly — 知足常乐 (contentment brings happiness).</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">Birth of the Dish</h3>
+                            <p>After her husband unexpectedly died, kind neighbors gave her tofu and mutton. She stewed them with chili and spicy bean paste. Result: numbing, spicy, tender, fragrant. Neighbors applauded. She sold it in her shop and business became booming.</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">Legacy</h3>
+                            <p>After her death, renamed 陈麻婆豆腐, now known simply as 麻婆豆腐. Listed among Chengdu's famous foods early 20th century; spread to Japan, Singapore, the US — a world-renowned delicious dish.</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">✅ Recipe (4 steps):</h3>
+                            <ul class="list-disc ml-6 space-y-1">
+                                <li>Cut tofu into cubes; mince green onion, ginger, garlic</li>
+                                <li>Stir-fry aromatics and ground meat in oil</li>
+                                <li>Add bean paste + water + tofu; simmer; thicken with cornstarch; drizzle sesame oil</li>
+                                <li>Serve; garnish with green onion. Result: full of color, aroma, and taste!</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Unit 6 Topic 1 -->
+                <div class="bg-white rounded-xl p-6 card-shadow">
+                    <h2 class="text-2xl font-bold mb-4 text-primary">Unit 6 Topic 1 — 随手做环保 (Everyday Environmentalism)</h2>
+                    
+                    <div class="space-y-4">
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">The Problem</h3>
+                            <p>Overuse of resources has caused acid rain, hurricanes, sandstorms, snowstorms, drought, floods. Earth is our only home — we must protect the environment.</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">Reduce Usage</h3>
+                            <p>Develop habit of turning off lights when leaving. Walk, bike, take stairs; carpool or drive new energy vehicles to reduce air pollution and save expenses.</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">Reduce White Pollution</h3>
+                            <p>Bring reusable bags — plastic bags take 20–1000 years to decompose; burning produces highly toxic substances. Bring reusable bottle and chopsticks — avoid disposable items. Also prevents cutting down more trees.</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">Garbage Disposal</h3>
+                            <p>Don't litter; classify all garbage; recycle what can be recycled. Kitchen waste → ferment into organic fertilizer. Recyclables: e-waste, paper, glass, metal, old clothes.</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">✅ Recycling Impact:</h3>
+                            <ul class="list-disc ml-6 space-y-1">
+                                <li>1 ton waste paper → 800 kg recycled paper, saves 17 trees, 3 cubic meters landfill space</li>
+                                <li>1 ton drink cans → 1 ton aluminum blocks, saves 20 tons of mining</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">Call to Action</h3>
+                            <p>Everyone should strengthen environmental awareness; do recycling, waste classification, use clean energy. Save and beautify Earth — start from yourself, start now, start from small things.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Unit 6 Topic 2 -->
+                <div class="bg-white rounded-xl p-6 card-shadow">
+                    <h2 class="text-2xl font-bold mb-4 text-primary">Unit 6 Topic 2 — 农民工 (Migrant Workers)</h2>
+                    
+                    <div class="space-y-4">
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">Background</h3>
+                            <p>Since Reform and Opening Up, rural farmers moved to cities for better income — known as 农民工 (migrant workers). Every Spring Festival, thousands upon thousands return home, creating the massive Spring Festival travel rush (春运).</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">Hard Life</h3>
+                            <p>~200 million migrant workers in China. They do the dirtiest work; long hours, poor conditions. No medical insurance, so reluctant to go to the doctor. They send almost every penny home to build houses and fund children's schooling.</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">Left-behind Children</h3>
+                            <p>Children left in rural villages rarely see parents — weak bonds, psychological problems. Some are over-spoiled by grandparents, developing gluttonous and lazy habits.</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">Household Registration Problem</h3>
+                            <p>If migrant workers bring children to cities, without urban 户口 (registered residence), children cannot enroll in nearby schools — a major institutional barrier.</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-primary pl-4 py-2 bg-red-50">
+                            <h3 class="font-bold">Conclusion</h3>
+                            <p>Despite making huge contributions and sacrifices to China's economic development, migrant workers don't enjoy fair treatment. We hope China will improve their situation and achieve equality for all.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Vocab Section -->
+        <section id="vocab" class="section hidden">
+            <h1 class="text-3xl font-bold mb-8">📝 Vocabulary</h1>
+            <div class="bg-white rounded-xl p-6 card-shadow">
+                <p><div id="vocab-list" class="grid gap-4">
+                <!-- Vocab items will be loaded here -->
+            </div>
+            <div class="mt-6 flex justify-center">
+                <button onclick="loadVocab()" class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-red-700 transition">Load Vocabulary</button>
+            </div></p>
+            </div>
+        </section>
+
+        <!-- Flashcards Section -->
+        <section id="flashcards" class="section hidden">
+            <h1 class="text-3xl font-bold mb-8">🎴 Flashcards</h1>
+            
+            <div class="max-w-xl mx-auto">
+                <div class="mb-6 flex justify-center gap-4">
+                    <button onclick="shuffleCards()" class="px-4 py-2 bg-primary text-white rounded-lg">Shuffle</button>
+                    <button onclick="resetCards()" class="px-4 py-2 bg-white border rounded-lg">Reset</button>
+                </div>
+                
+                <div class="flip-card w-full h-72 mb-6" id="flashcard" onclick="flipCard()">
+                    <div class="flip-card-inner relative w-full h-full">
+                        <div class="flip-card-front absolute w-full h-full bg-white rounded-xl card-shadow flex flex-col items-center justify-center p-8">
+                            <p class="text-4xl font-bold" id="cardFront">农历</p>
+                        </div>
+                        <div class="flip-card-back absolute w-full h-full bg-primary text-white rounded-xl card-shadow flex flex-col items-center justify-center p-8">
+                            <p class="text-xl font-medium mb-2" id="cardPinyin">nónglì</p>
+                            <p class="text-2xl" id="cardBack">lunar calendar</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center gap-4 mb-6">
+                    <button onclick="prevCard()" class="px-6 py-3 bg-gray-200 rounded-lg hover:bg-gray-300 transition">
+                        <i class="fa fa-chevron-left mr-2"></i> Previous
+                    </button>
+                    <button onclick="markMastered()" class="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
+                        <i class="fa fa-check mr-2"></i> Got It
+                    </button>
+                    <button onclick="nextCard()" class="px-6 py-3 bg-gray-200 rounded-lg hover:bg-gray-300 transition">
+                        Next <i class="fa fa-chevron-right ml-2"></i>
+                    </button>
+                </div>
+                
+                <p class="text-center text-gray-500">Card <span id="currentCard">1</span> of <span id="totalCards">294</span></p>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="section hidden">
+            <h1 class="text-3xl font-bold mb-8">🧠 Self Quiz</h1>
+            
+            <div class="max-w-2xl mx-auto">
+                <div id="quizStart" class="bg-white rounded-xl p-8 card-shadow text-center">
+                    <h2 class="text-2xl font-bold mb-4">Ready to test your knowledge?</h2>
+                    <p class="text-gray-600 mb-6">This quiz contains 20 random questions from all topics. You will get instant feedback.</p>
+                    <button onclick="startQuiz()" class="px-8 py-3 bg-primary text-white rounded-lg text-xl hover:bg-red-700 transition">Start Quiz</button>
+                </div>
+                
+                <div id="quizQuestion" class="hidden bg-white rounded-xl p-8 card-shadow">
+                    <div class="flex justify-between mb-4">
+                        <span class="text-gray-500">Question <span id="questionNum">1</span> / 20</span>
+                        <span class="font-bold">Score: <span id="currentScore">0</span></span>
+                    </div>
+                    
+                    <h3 class="text-xl font-bold mb-6" id="questionText"></h3>
+                    
+                    <div id="quizOptions" class="space-y-3">
+                    </div>
+                </div>
+                
+                <div id="quizResults" class="hidden bg-white rounded-xl p-8 card-shadow text-center">
+                    <h2 class="text-3xl font-bold mb-4">Quiz Complete!</h2>
+                    <p class="text-6xl font-bold text-primary mb-4" id="finalScore">0/20</p>
+                    <p class="text-gray-600 mb-6" id="scoreMessage"></p>
+                    <button onclick="startQuiz()" class="px-8 py-3 bg-primary text-white rounded-lg hover:bg-red-700 transition">Try Again</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Complete vocabulary data for all 7 topics
+        const vocabulary = {
+            topic1a: [
+                { id:1, char:"农历", pinyin:"nónglì", eng:"lunar calendar" },
+                { id:2, char:"隆重", pinyin:"lóngzhòng", eng:"grand; ceremonious" },
+                { id:3, char:"尤其", pinyin:"yóuqí", eng:"especially" },
+                { id:4, char:"瓜子", pinyin:"guāzǐ", eng:"melon/sunflower seeds" },
+                { id:5, char:"烟", pinyin:"yān", eng:"cigarette; smoke" },
+                { id:6, char:"祭灶", pinyin:"jì zào", eng:"to offer sacrifices to the kitchen god" },
+                { id:7, char:"灶糖", pinyin:"zàotáng", eng:"maltose candy used as kitchen god offering" },
+                { id:8, char:"祭祀", pinyin:"jìsì", eng:"to worship; offer sacrifices" },
+                { id:9, char:"灶神", pinyin:"zàoshén", eng:"the kitchen god" },
+                { id:10, char:"序幕", pinyin:"xùmù", eng:"prelude; opening" },
+                { id:11, char:"扫尘", pinyin:"sǎochén", eng:"to sweep the dust; big clean" },
+                { id:12, char:"馒头", pinyin:"mántou", eng:"steamed bun" },
+                { id:13, char:"装饰", pinyin:"zhuāngshì", eng:"decoration; to decorate" },
+                { id:14, char:"丰盛", pinyin:"fēngshèng", eng:"rich; sumptuous" },
+                { id:15, char:"形状", pinyin:"xíngzhuàng", eng:"shape" },
+                { id:16, char:"元宝", pinyin:"yuánbǎo", eng:"silver/gold ingot" },
+                { id:17, char:"富有", pinyin:"fùyǒu", eng:"rich; wealthy; affluent" },
+                { id:18, char:"守岁", pinyin:"shǒusuì", eng:"staying up on New Year's Eve" },
+                { id:19, char:"倒计时", pinyin:"dào jì shí", eng:"countdown" },
+                { id:20, char:"拜年", pinyin:"bài nián", eng:"to pay a New Year's visit" },
+                { id:21, char:"亲戚", pinyin:"qīnqi", eng:"relatives" },
+                { id:22, char:"持续", pinyin:"chíxù", eng:"to continue; to last" },
+                { id:23, char:"年味", pinyin:"niánwèi", eng:"Spring Festival atmosphere" },
+                { id:24, char:"热闹", pinyin:"rènao", eng:"lively; bustling" },
+                { id:25, char:"元宵节", pinyin:"yuánxiāojié", eng:"Lantern Festival" },
+                { id:26, char:"灯谜", pinyin:"dēngmí", eng:"lantern riddle" },
+                { id:27, char:"独立", pinyin:"dúlì", eng:"independent; independence" },
+                { id:28, char:"标志", pinyin:"biāozhì", eng:"mark; symbol; to indicate" },
+                { id:29, char:"结束", pinyin:"jiéshù", eng:"to end; termination" },
+                { id:30, char:"源远流长", pinyin:"yuányuǎnliúcháng", eng:"(idiom) with a long history" },
+                { id:31, char:"应有尽有", pinyin:"yīngyǒujìnyǒu", eng:"everything one could wish for" },
+                { id:32, char:"辞旧迎新", pinyin:"cíjiùyíngxīn", eng:"bid farewell to old, welcome the new" },
+                { id:33, char:"不亦乐乎", pinyin:"bù yì lè hū", eng:"to be delighted; joyful beyond words" },
+                { id:34, char:"招财进宝", pinyin:"zhāocáijìnbǎo", eng:"to usher in wealth and prosperity" },
+                { id:35, char:"大吉大利", pinyin:"dàjí dàlì", eng:"great luck and great profit" },
+                { id:36, char:"年年有余", pinyin:"niánniányǒuyú", eng:"surplus year after year" },
+                { id:37, char:"欢声笑语", pinyin:"huānshēngxiàoyǔ", eng:"sounds of laughter and cheer" },
+                { id:38, char:"其乐融融", pinyin:"qílèróngróng", eng:"filled with happiness" },
+                { id:39, char:"万事如意", pinyin:"wànshìrúyì", eng:"may all your wishes come true" },
+                { id:40, char:"走亲访友", pinyin:"zǒuqīnfǎngyǒu", eng:"visiting relatives and friends" }
+            ],
+            topic1b: [
+                { id:1, char:"传说", pinyin:"chuánshuō", eng:"legend" },
+                { id:2, char:"怪兽", pinyin:"guàishòu", eng:"monster" },
+                { id:3, char:"角", pinyin:"jiǎo", eng:"horn; corner; angle" },
+                { id:4, char:"躲", pinyin:"duǒ", eng:"to hide" },
+                { id:5, char:"隔", pinyin:"gé", eng:"at an interval of; to separate" },
+                { id:6, char:"牲畜", pinyin:"shēngchù", eng:"farm animal; livestock" },
+                { id:7, char:"拼命", pinyin:"pīn mìng", eng:"to risk one's life; desperately" },
+                { id:8, char:"乞讨", pinyin:"qǐtǎo", eng:"to beg" },
+                { id:9, char:"逃跑", pinyin:"táopǎo", eng:"to run away" },
+                { id:10, char:"理", pinyin:"lǐ", eng:"to pay attention to; reason" },
+                { id:11, char:"好心", pinyin:"hǎoxīn", eng:"kind hearted" },
+                { id:12, char:"同情", pinyin:"tóngqíng", eng:"to sympathize" },
+                { id:13, char:"对付", pinyin:"duìfu", eng:"to deal with" },
+                { id:14, char:"神仙", pinyin:"shénxiān", eng:"deity; immortal" },
+                { id:15, char:"村民", pinyin:"cūnmín", eng:"villager" },
+                { id:16, char:"燃烧", pinyin:"ránshāo", eng:"to ignite; to burn" },
+                { id:17, char:"竹子", pinyin:"zhúzi", eng:"bamboo" },
+                { id:18, char:"噼噼啪啪", pinyin:"pīpī pāpā", eng:"crackling sound" },
+                { id:19, char:"刺眼", pinyin:"cìyǎn", eng:"dazzling" },
+                { id:20, char:"响亮", pinyin:"xiǎngliàng", eng:"loud" },
+                { id:21, char:"爆竹", pinyin:"bàozhú", eng:"firecracker" },
+                { id:22, char:"赶走", pinyin:"gǎnzǒu", eng:"to drive away" },
+                { id:23, char:"家家户户", pinyin:"jiājiā hùhù", eng:"every household" },
+                { id:24, char:"逃过", pinyin:"táoguò", eng:"to survive; to escape" },
+                { id:25, char:"伤害", pinyin:"shānghài", eng:"to harm; to hurt" },
+                { id:26, char:"由来", pinyin:"yóulái", eng:"origin" },
+                { id:27, char:"传", pinyin:"chuán", eng:"to pass on; to spread" },
+                { id:28, char:"广", pinyin:"guǎng", eng:"wide; numerous; to spread" },
+                { id:29, char:"凶恶无比", pinyin:"xiōng'è wú bǐ", eng:"extremely ferocious" },
+                { id:30, char:"喜气洋洋", pinyin:"xǐqì yángyáng", eng:"full of joy" }
+            ],
+            topic2: [
+                { id:1, char:"休闲娱乐", pinyin:"xiūxiányúlè", eng:"leisure; recreation" },
+                { id:2, char:"起源于", pinyin:"qǐyuányú", eng:"to originate from" },
+                { id:3, char:"传入", pinyin:"chuánrù", eng:"to import; to be introduced" },
+                { id:4, char:"并", pinyin:"bìng", eng:"and; also; furthermore" },
+                { id:5, char:"全民性", pinyin:"quánmínxìng", eng:"universal" },
+                { id:6, char:"普及", pinyin:"pǔjí", eng:"widespread; to spread extensively" },
+                { id:7, char:"成立", pinyin:"chénglì", eng:"to set up; to establish; to found" },
+                { id:8, char:"号召", pinyin:"hàozhào", eng:"to call; to appeal" },
+                { id:9, char:"增强", pinyin:"zēngqiáng", eng:"to increase; to strengthen" },
+                { id:10, char:"体质", pinyin:"tǐzhì", eng:"physical fitness; health" },
+                { id:11, char:"免疫力", pinyin:"miǎnyìlì", eng:"immunity" },
+                { id:12, char:"苛刻", pinyin:"kēkè", eng:"harsh" },
+                { id:13, char:"简便易行", pinyin:"jiǎnbiànyìxíng", eng:"easy to do" },
+                { id:14, char:"对抗", pinyin:"duìkàng", eng:"to resist; confrontation" },
+                { id:15, char:"露天", pinyin:"lùtiān", eng:"open air" },
+                { id:16, char:"拼", pinyin:"pīn", eng:"to join together; to spell" },
+                { id:17, char:"充满", pinyin:"chōngmǎn", eng:"to be full of" },
+                { id:18, char:"无穷", pinyin:"wúqióng", eng:"endless; inexhaustible" },
+                { id:19, char:"魅力", pinyin:"mèilì", eng:"charm; fascination" },
+                { id:20, char:"训练", pinyin:"xùnliàn", eng:"to train; training" },
+                { id:21, char:"灵活性", pinyin:"línghuóxìng", eng:"flexibility" },
+                { id:22, char:"反应", pinyin:"fǎnyìng", eng:"to react; to respond" },
+                { id:23, char:"进攻", pinyin:"jìngōng", eng:"to attack" },
+                { id:24, char:"防守", pinyin:"fángshǒu", eng:"to defend; to protect against" },
+                { id:25, char:"夺得", pinyin:"duódé", eng:"to win; to seize" },
+                { id:26, char:"冠军", pinyin:"guànjūn", eng:"champion" },
+                { id:27, char:"瞩目", pinyin:"zhǔmù", eng:"to focus attention upon" },
+                { id:28, char:"振奋", pinyin:"zhènfèn", eng:"to stir oneself up; inspire" },
+                { id:29, char:"举办", pinyin:"jǔbàn", eng:"to hold (an event)" },
+                { id:30, char:"届", pinyin:"jiè", eng:"term; ordinal counter for events" },
+                { id:31, char:"锦标赛", pinyin:"jǐnbiāosài", eng:"tournament" },
+                { id:32, char:"单打", pinyin:"dāndǎ", eng:"singles" },
+                { id:33, char:"双打", pinyin:"shuāngdǎ", eng:"doubles" },
+                { id:34, char:"团体", pinyin:"tuántǐ", eng:"group; organization" },
+                { id:35, char:"称霸", pinyin:"chēngbà", eng:"to dominate; to take a leading role" },
+                { id:36, char:"先进", pinyin:"xiānjìn", eng:"advanced" },
+                { id:37, char:"长盛不衰", pinyin:"chángshèngbùshuāi", eng:"to keep flourishing for a long time" },
+                { id:38, char:"国情", pinyin:"guóqíng", eng:"the state/conditions of a country" },
+                { id:39, char:"普遍", pinyin:"pǔbiàn", eng:"widespread; common" },
+                { id:40, char:"改善", pinyin:"gǎishàn", eng:"to improve" },
+                { id:41, char:"丰富多样", pinyin:"fēngfùduōyàng", eng:"rich and varied" },
+                { id:42, char:"一席之地", pinyin:"yīxízhīdì", eng:"a small position or foothold" },
+                { id:43, char:"热情", pinyin:"rèqíng", eng:"enthusiasm; passion; enthusiastic" }
+            ],
+            topic3: [
+                { id:1, char:"坚固", pinyin:"jiāngù", eng:"solid; strong" },
+                { id:2, char:"雄伟", pinyin:"xióngwěi", eng:"magnificent; majestic" },
+                { id:3, char:"辽阔", pinyin:"liáokuò", eng:"vast; expansive" },
+                { id:4, char:"公里", pinyin:"gōnglǐ", eng:"kilometer" },
+                { id:5, char:"军事", pinyin:"jūnshì", eng:"military" },
+                { id:6, char:"建筑", pinyin:"jiànzhù", eng:"construction; building; architecture" },
+                { id:7, char:"公元前", pinyin:"gōngyuánqián", eng:"before common era; BCE" },
+                { id:8, char:"诸侯国", pinyin:"zhūhóuguó", eng:"feudal states; vassal states" },
+                { id:9, char:"防守", pinyin:"fángshǒu", eng:"to defend" },
+                { id:10, char:"边境", pinyin:"biānjìng", eng:"border; frontier" },
+                { id:11, char:"修建", pinyin:"xiūjiàn", eng:"to build; to construct" },
+                { id:12, char:"统一", pinyin:"tǒngyī", eng:"to unify; unity; unified" },
+                { id:13, char:"阻止", pinyin:"zǔzhǐ", eng:"to prevent; to stop" },
+                { id:14, char:"入侵", pinyin:"rùqīn", eng:"to invade; invasion" },
+                { id:15, char:"分散", pinyin:"fēnsàn", eng:"to disperse; scattered" },
+                { id:16, char:"规模", pinyin:"guīmó", eng:"scale; size" },
+                { id:17, char:"巨大", pinyin:"jùdà", eng:"huge; massive" },
+                { id:18, char:"超过", pinyin:"chāoguò", eng:"to exceed" },
+                { id:19, char:"劳动力", pinyin:"láodònglì", eng:"labor force" },
+                { id:20, char:"过程", pinyin:"guòchéng", eng:"process" },
+                { id:21, char:"不断", pinyin:"bùduàn", eng:"unceasing; uninterrupted" },
+                { id:22, char:"威胁", pinyin:"wēixié", eng:"to threaten; to endanger" },
+                { id:23, char:"防御", pinyin:"fángyù", eng:"defense; to defend" },
+                { id:24, char:"设施", pinyin:"shèshī", eng:"facilities" },
+                { id:25, char:"分布", pinyin:"fēnbù", eng:"to distribute; to spread" },
+                { id:26, char:"烽火台", pinyin:"fēnghuǒtái", eng:"beacon tower" },
+                { id:27, char:"士兵", pinyin:"shìbīng", eng:"soldier" },
+                { id:28, char:"敌人", pinyin:"dírén", eng:"enemy" },
+                { id:29, char:"点燃", pinyin:"diǎnrán", eng:"to ignite; to light" },
+                { id:30, char:"采取行动", pinyin:"cǎiqǔ xíngdòng", eng:"to take action" },
+                { id:31, char:"容纳", pinyin:"róngnà", eng:"to accommodate" },
+                { id:32, char:"并排", pinyin:"bìngpái", eng:"side by side" },
+                { id:33, char:"登上", pinyin:"dēngshàng", eng:"to climb onto; to ascend" },
+                { id:34, char:"壮观", pinyin:"zhuàngguān", eng:"spectacular" },
+                { id:35, char:"周围", pinyin:"zhōuwéi", eng:"surrounding" },
+                { id:36, char:"迷人", pinyin:"mírén", eng:"charming" },
+                { id:37, char:"发达", pinyin:"fādá", eng:"developed; advanced" },
+                { id:38, char:"情况", pinyin:"qíngkuàng", eng:"situation; circumstances" },
+                { id:39, char:"称为", pinyin:"chēngwéi", eng:"called; known as" },
+                { id:40, char:"奇迹", pinyin:"qíjī", eng:"miracle; wonder" },
+                { id:41, char:"遗产", pinyin:"yíchǎn", eng:"heritage; legacy" },
+                { id:42, char:"无数次", pinyin:"wúshùcì", eng:"countless times" },
+                { id:43, char:"战争", pinyin:"zhànzhēng", eng:"war; warfare" },
+                { id:44, char:"代表", pinyin:"dàibiǎo", eng:"to represent; representative" },
+                { id:45, char:"坚韧", pinyin:"jiānrèn", eng:"tough and durable; tenacious" },
+                { id:46, char:"民族精神", pinyin:"mínzú jīngshén", eng:"national spirit" },
+                { id:47, char:"符号", pinyin:"fúhào", eng:"symbol; mark; sign" },
+                { id:48, char:"象征", pinyin:"xiàngzhēng", eng:"symbol; to symbolize" },
+                { id:49, char:"举世闻名", pinyin:"jǔ shì wénmíng", eng:"world famous" },
+                { id:50, char:"名胜古迹", pinyin:"míngshèng gǔjī", eng:"famous scenic and historic sites" },
+                { id:51, char:"色彩绚丽", pinyin:"sècǎi xuànlì", eng:"colorful and gorgeous" },
+                { id:52, char:"如诗如画", pinyin:"rú shī rú huà", eng:"picturesque" },
+                { id:53, char:"不到长城非好汉", pinyin:"bú dào chángchéng fēi hǎohàn", eng:"You can't call yourself a hero without reaching the Great Wall" },
+                { id:54, char:"自强不息", pinyin:"zìqiángbùxī", eng:"to strive unremittingly; self-improvement" },
+                { id:55, char:"秦始皇", pinyin:"Qín Shǐ Huáng", eng:"Qin Shi Huang (first emperor of China)" },
+                { id:56, char:"八达岭", pinyin:"Bādálǐng", eng:"Badaling (Great Wall section)" },
+                { id:57, char:"好汉坡", pinyin:"Hǎohàn Pō", eng:"Hero Slope" },
+                { id:58, char:"春秋战国时期", pinyin:"Chūnqiū zhànguó shíqí", eng:"Spring & Autumn and Warring States Period" }
+            ],
+            topic4: [
+                { id:1, char:"制作", pinyin:"zhìzuò", eng:"to make; to produce" },
+                { id:2, char:"麻子", pinyin:"mázi", eng:"pockmarks" },
+                { id:3, char:"嫁", pinyin:"jià", eng:"to marry (woman marrying man)" },
+                { id:4, char:"老板", pinyin:"lǎobǎn", eng:"boss" },
+                { id:5, char:"知足常乐", pinyin:"zhīzú cháng lè", eng:"contentment brings happiness" },
+                { id:6, char:"意外", pinyin:"yìwài", eng:"accidental; unexpected; accident" },
+                { id:7, char:"死亡", pinyin:"sǐwáng", eng:"death" },
+                { id:8, char:"邻居", pinyin:"línjū", eng:"neighbor" },
+                { id:9, char:"辣椒", pinyin:"làjiāo", eng:"chili pepper" },
+                { id:10, char:"拍手叫好", pinyin:"pāishǒu jiàohǎo", eng:"to applaud and cheer" },
+                { id:11, char:"干脆", pinyin:"gāncuì", eng:"simply; just" },
+                { id:12, char:"生意", pinyin:"shēngyì", eng:"business" },
+                { id:13, char:"红火", pinyin:"hónghuǒ", eng:"prosperous; booming" },
+                { id:14, char:"纪念", pinyin:"jìniàn", eng:"to commemorate; commemoration" },
+                { id:15, char:"列入", pinyin:"lièrù", eng:"to include on a list" },
+                { id:16, char:"传遍", pinyin:"chuánbiàn", eng:"to spread everywhere" },
+                { id:17, char:"美味佳肴", pinyin:"měiwèi jiāyáo", eng:"delicious food" },
+                { id:18, char:"食材", pinyin:"shícái", eng:"ingredients" },
+                { id:19, char:"原料", pinyin:"yuánliào", eng:"raw materials" },
+                { id:20, char:"肉末", pinyin:"ròumò", eng:"ground meat" },
+                { id:21, char:"酱油", pinyin:"jiàngyóu", eng:"soy sauce" },
+                { id:22, char:"料酒", pinyin:"liàojiǔ", eng:"cooking wine" },
+                { id:23, char:"葱", pinyin:"cōng", eng:"green onion" },
+                { id:24, char:"姜", pinyin:"jiāng", eng:"ginger" },
+                { id:25, char:"蒜", pinyin:"suàn", eng:"garlic" },
+                { id:26, char:"豆瓣酱", pinyin:"dòubàn jiàng", eng:"spicy bean paste" },
+                { id:27, char:"切", pinyin:"qiē", eng:"to cut; to slice" },
+                { id:28, char:"勾芡", pinyin:"gōuqiàn", eng:"to thicken with cornstarch" },
+                { id:29, char:"滴", pinyin:"dī", eng:"to drip; to drop" },
+                { id:30, char:"芝麻油", pinyin:"zhī má yóu", eng:"sesame oil" },
+                { id:31, char:"盛", pinyin:"chéng", eng:"to serve (food); to fill" },
+                { id:32, char:"雪白细嫩", pinyin:"xuěbái xìnèn", eng:"snow white and tender" },
+                { id:33, char:"油亮亮", pinyin:"yóu liàngliàng", eng:"shiny with oil" },
+                { id:34, char:"绿油油", pinyin:"lǜ yóuyóu", eng:"lush green" },
+                { id:35, char:"色香味俱全", pinyin:"sèxiāngwèi jùquán", eng:"full of color, aroma, and taste" },
+                { id:36, char:"温巧巧", pinyin:"Wēn Qiǎoqiao", eng:"inventor of Mapo Tofu" }
+            ],
+            topic6a: [
+                { id:1, char:"环境保护", pinyin:"huánjìng bǎohù", eng:"environmental protection" },
+                { id:2, char:"生存", pinyin:"shēngcún", eng:"to exist; to survive" },
+                { id:3, char:"资源", pinyin:"zīyuán", eng:"resources" },
+                { id:4, char:"开发", pinyin:"kāifā", eng:"to develop; to exploit (resources)" },
+                { id:5, char:"利用", pinyin:"lìyòng", eng:"to make use of" },
+                { id:6, char:"破坏", pinyin:"pòhuài", eng:"to destroy; to break" },
+                { id:7, char:"环境", pinyin:"huán jìng", eng:"environment; surroundings" },
+                { id:8, char:"酸雨", pinyin:"suānyǔ", eng:"acid rain" },
+                { id:9, char:"飓风", pinyin:"jùfēng", eng:"hurricane" },
+                { id:10, char:"沙尘暴", pinyin:"shāchénbào", eng:"sandstorm" },
+                { id:11, char:"暴风雪", pinyin:"bàofēngxuě", eng:"snowstorm" },
+                { id:12, char:"干旱", pinyin:"gānhàn", eng:"drought" },
+                { id:13, char:"洪水", pinyin:"hóngshuǐ", eng:"flood" },
+                { id:14, char:"灾害", pinyin:"zāihài", eng:"calamity; disaster" },
+                { id:15, char:"袭击", pinyin:"xíjī", eng:"to make a surprise attack; to strike" },
+                { id:16, char:"唯一", pinyin:"wéiyī", eng:"only; sole" },
+                { id:17, char:"节约", pinyin:"jiéyuē", eng:"to save; to economize" },
+                { id:18, char:"爱护", pinyin:"àihù", eng:"to cherish; to take good care of" },
+                { id:19, char:"养成…的习惯", pinyin:"yǎngchéng…de xíguàn", eng:"to form a habit" },
+                { id:20, char:"随手", pinyin:"suíshǒu", eng:"without extra effort; conveniently" },
+                { id:21, char:"开支", pinyin:"kāizhī", eng:"expenditures; expenses" },
+                { id:22, char:"乘", pinyin:"chéng", eng:"to ride; to take (transport)" },
+                { id:23, char:"尽量", pinyin:"jǐnliàng", eng:"to try one's best; as far as possible" },
+                { id:24, char:"拼车", pinyin:"pīnchē", eng:"to carpool" },
+                { id:25, char:"驾驶", pinyin:"jiàshǐ", eng:"to drive" },
+                { id:26, char:"能源", pinyin:"néngyuán", eng:"energy; energy source" },
+                { id:27, char:"大气", pinyin:"dàqì", eng:"atmosphere" },
+                { id:28, char:"污染", pinyin:"wūrǎn", eng:"pollution; to pollute" },
+                { id:29, char:"塑料袋", pinyin:"sùliào dài", eng:"plastic bag" },
+                { id:30, char:"填埋场", pinyin:"tiánmáichǎng", eng:"landfill" },
+                { id:31, char:"焚烧", pinyin:"fénshāo", eng:"to burn; to set on fire" },
+                { id:32, char:"剧毒", pinyin:"jùdú", eng:"highly toxic" },
+                { id:33, char:"物质", pinyin:"wùzhì", eng:"matter; material; substance" },
+                { id:34, char:"有害", pinyin:"yǒuhài", eng:"harmful" },
+                { id:35, char:"一次性", pinyin:"yícìxìng", eng:"disposable; one-time use" },
+                { id:36, char:"避免", pinyin:"bìmiǎn", eng:"to avoid" },
+                { id:37, char:"砍伐", pinyin:"kǎnfá", eng:"to chop down (trees)" },
+                { id:38, char:"分类", pinyin:"fēnlèi", eng:"to classify; classification" },
+                { id:39, char:"回收", pinyin:"huíshōu", eng:"to recycle" },
+                { id:40, char:"厨余", pinyin:"chúyú", eng:"kitchen waste" },
+                { id:41, char:"扔", pinyin:"rēng", eng:"to throw away" },
+                { id:42, char:"发酵", pinyin:"fājiào", eng:"to ferment; fermentation" },
+                { id:43, char:"有机", pinyin:"yǒujī", eng:"organic" },
+                { id:44, char:"肥料", pinyin:"féiliào", eng:"fertilizer" },
+                { id:45, char:"立方米", pinyin:"lìfāngmǐ", eng:"cubic meter" },
+                { id:46, char:"废弃", pinyin:"fèiqì", eng:"to discard; discarded" },
+                { id:47, char:"玻璃", pinyin:"bōli", eng:"glass" },
+                { id:48, char:"金属", pinyin:"jīnshǔ", eng:"metal" },
+                { id:49, char:"吨", pinyin:"dūn", eng:"tonne" },
+                { id:50, char:"熔化", pinyin:"rónghuà", eng:"to melt" },
+                { id:51, char:"铝", pinyin:"lǚ", eng:"aluminum" },
+                { id:52, char:"采矿", pinyin:"cǎikuàng", eng:"mining" },
+                { id:53, char:"有益于", pinyin:"yǒuyìyú", eng:"to be good for; to benefit" },
+                { id:54, char:"倡议", pinyin:"chàngyì", eng:"to propose; proposal" },
+                { id:55, char:"有心", pinyin:"yǒuxīn", eng:"to have a mind to; intentional" },
+                { id:56, char:"随时随地", pinyin:"suíshísuídì", eng:"at any time and any place" },
+                { id:57, char:"拯救", pinyin:"zhěngjiù", eng:"to save; to rescue" },
+                { id:58, char:"美化", pinyin:"měihuà", eng:"to beautify" }
+            ],
+            topic6b: [
+                { id:1, char:"农民工", pinyin:"nóngmíngōng", eng:"migrant worker" },
+                { id:2, char:"改革开放", pinyin:"gǎigékāifàng", eng:"Reform and Opening Up policy (1979)" },
+                { id:3, char:"成千上万", pinyin:"chéngqiānshàngwàn", eng:"thousands upon thousands" },
+                { id:4, char:"运输", pinyin:"yùnshū", eng:"transit; to transport" },
+                { id:5, char:"造成", pinyin:"zàochéng", eng:"to cause; to give rise to" },
+                { id:6, char:"春运", pinyin:"chūnyùn", eng:"Spring Festival travel rush" },
+                { id:7, char:"亿", pinyin:"yì", eng:"one hundred million" },
+                { id:8, char:"医疗保险", pinyin:"yīliáo bǎoxiǎn", eng:"medical insurance" },
+                { id:9, char:"舍不得", pinyin:"shěbude", eng:"reluctant to part with; hate to use or leave" },
+                { id:10, char:"寄", pinyin:"jì", eng:"to mail; to send" },
+                { id:11, char:"盖", pinyin:"gài", eng:"to build; to construct" },
+                { id:12, char:"实现", pinyin:"shíxiàn", eng:"to achieve; to realize" },
+                { id:13, char:"愿望", pinyin:"yuànwàng", eng:"desire; wish; aspiration" },
+                { id:14, char:"一年到头", pinyin:"yīniándàotóu", eng:"throughout the year; all year long" },
+                { id:15, char:"留守儿童", pinyin:"liúshǒuértóng", eng:"left-behind children" },
+                { id:16, char:"好吃懒做", pinyin:"hàochī lǎnzuò", eng:"gluttonous and lazy" },
+                { id:17, char:"养成", pinyin:"yǎngchéng", eng:"to form (a habit); to acquire" },
+                { id:18, char:"毛病", pinyin:"máobìng", eng:"trouble; shortcoming; bad habit" },
+                { id:19, char:"宠爱", pinyin:"chǒng'ài", eng:"to dote on; to spoil" },
+                { id:20, char:"户口", pinyin:"hùkǒu", eng:"registered residence; household registration" },
+                { id:21, char:"制度", pinyin:"zhìdù", eng:"system; institution" },
+                { id:22, char:"贡献", pinyin:"gòngxiàn", eng:"to contribute; contribution" },
+                { id:23, char:"牺牲", pinyin:"xīshēng", eng:"sacrifice (one's time, life, etc.)" },
+                { id:24, char:"待遇", pinyin:"dàiyù", eng:"treatment; reception; salary" },
+                { id:25, char:"解决", pinyin:"jiějué", eng:"to settle; to resolve; to solve" },
+                { id:26, char:"公平", pinyin:"gōngpíng", eng:"fair; impartial" },
+                { id:27, char:"巨大", pinyin:"jùdà", eng:"huge; gigantic" },
+                { id:28, char:"发展", pinyin:"fāzhǎn", eng:"to develop" },
+                { id:29, char:"平等", pinyin:"píngděng", eng:"equal; equality" }
+            ]
+        };
+
+        const allVocab = Object.values(vocabulary).flat();
+
+        // Working navigation functions
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(sectionId).classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        // Load vocabulary function
+        function loadVocab() {
+            const vocabList = document.getElementById('vocab-list');
+            vocabList.innerHTML = allVocab.map((v, i) => `
+                <div class="bg-gray-50 p-4 rounded-lg border hover:bg-gray-100 transition">
+                    <div class="text-2xl font-bold">${v.char}</div>
+                    <div class="text-gray-500">${v.pinyin}</div>
+                    <div class="text-gray-700">${v.eng}</div>
+                </div>
+            `).join('');
+            document.querySelector('#vocab button').style.display = 'none';
+        }
+
+        // Basic functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('AP Chinese Review App loaded');
+            
+            // Make all navigation buttons work
+            document.querySelectorAll('nav button').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const section = e.target.getAttribute('onclick').match(/'([^']+)'/)[1];
+                    showSection(section);
+                });
+            });
+
+            // Home page cards
+            document.querySelectorAll('#home > div.grid > div').forEach(card => {
+                card.style.cursor = 'pointer';
+            });
+        });
+
+        // Flashcard functionality
+        let currentCardIndex = 0;
+        let mastered = new Set();
+
+        function updateFlashcard() {
+            const card = allVocab[currentCardIndex];
+            document.getElementById('cardFront').textContent = card.char;
+            document.getElementById('cardPinyin').textContent = card.pinyin;
+            document.getElementById('cardBack').textContent = card.eng;
+            document.getElementById('currentCard').textContent = currentCardIndex + 1;
+            document.getElementById('totalCards').textContent = allVocab.length;
+            document.getElementById('flashcard').classList.remove('flipped');
+        }
+
+        function flipCard() {
+            document.getElementById('flashcard').classList.toggle('flipped');
+        }
+
+        function nextCard() {
+            currentCardIndex = (currentCardIndex + 1) % allVocab.length;
+            updateFlashcard();
+        }
+
+        function prevCard() {
+            currentCardIndex = (currentCardIndex - 1 + allVocab.length) % allVocab.length;
+            updateFlashcard();
+        }
+
+        function shuffleCards() {
+            for(let i = allVocab.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [allVocab[i], allVocab[j]] = [allVocab[j], allVocab[i]];
+            }
+            currentCardIndex = 0;
+            updateFlashcard();
+        }
+
+        function markMastered() {
+            mastered.add(allVocab[currentCardIndex].char);
+            document.getElementById('masteredCount').textContent = mastered.size;
+            nextCard();
+        }
+
+        // Quiz functionality
+        let quizQuestions = [];
+        let currentQuestion = 0;
+        let score = 0;
+
+        function startQuiz() {
+            quizQuestions = generateQuiz();
+            currentQuestion = 0;
+            score = 0;
+            document.getElementById('quizStart').classList.add('hidden');
+            document.getElementById('quizResults').classList.add('hidden');
+            document.getElementById('quizQuestion').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function generateQuiz() {
+            const questions = [];
+            const shuffled = [...allVocab].sort(() => Math.random() - 0.5).slice(0,20);
+            
+            shuffled.forEach(v => {
+                const wrong = allVocab.filter(x => x.char !== v.char).sort(() => Math.random() - 0.5).slice(0,3);
+                const options = [v, ...wrong].sort(() => Math.random() - 0.5);
+                
+                questions.push({
+                    question: `What does "${v.char}" mean?`,
+                    answer: v.eng,
+                    options: options.map(x => x.eng)
+                });
+            });
+            
+            return questions;
+        }
+
+        function showQuestion() {
+            const q = quizQuestions[currentQuestion];
+            document.getElementById('questionNum').textContent = currentQuestion + 1;
+            document.getElementById('currentScore').textContent = score;
+            document.getElementById('questionText').textContent = q.question;
+            
+            document.getElementById('quizOptions').innerHTML = q.options.map((opt, i) => `
+                <button onclick="selectAnswer('${opt}')" class="w-full text-left px-4 py-3 border rounded-lg hover:bg-gray-50 transition">
+                    ${String.fromCharCode(65 + i)}. ${opt}
+                </button>
+            `).join('');
+        }
+
+        function selectAnswer(answer) {
+            const correct = quizQuestions[currentQuestion].answer === answer;
+            if(correct) score++;
+            
+            setTimeout(() => {
+                currentQuestion++;
+                if(currentQuestion >= quizQuestions.length) {
+                    showResults();
+                } else {
+                    showQuestion();
+                }
+            }, 500);
+        }
+
+        function showResults() {
+            document.getElementById('quizQuestion').classList.add('hidden');
+            document.getElementById('quizResults').classList.remove('hidden');
+            document.getElementById('finalScore').textContent = `${score}/20`;
+            document.getElementById('quizScore').textContent = `${Math.round(score/20*100)}%`;
+            
+            let msg = '';
+            if(score >= 18) msg = "Excellent! You're ready for the quiz! 🎉";
+            else if(score >= 14) msg = "Good job! Keep reviewing the hard words.";
+            else if(score >= 10) msg = "Not bad, but keep practicing!";
+            else msg = "Keep studying, you can do it! 💪";
+            
+            document.getElementById('scoreMessage').textContent = msg;
+        }
+
+        // Study timer
+        let startTime = Date.now();
+        setInterval(() => {
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            const mins = Math.floor(elapsed / 60);
+            const secs = elapsed % 60;
+            document.getElementById('studyTime').textContent = `${mins}:${secs.toString().padStart(2, '0')}`;
+        }, 1000);
+
+        // Add functions globally
+        window.showSection = showSection;
+        window.loadVocab = loadVocab;
+        window.updateFlashcard = updateFlashcard;
+        window.flipCard = flipCard;
+        window.nextCard = nextCard;
+        window.prevCard = prevCard;
+        window.shuffleCards = shuffleCards;
+        window.markMastered = markMastered;
+        window.startQuiz = startQuiz;
+        window.selectAnswer = selectAnswer;
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('AP Chinese Review App loaded');
+            
+            // Make all navigation buttons work
+            document.querySelectorAll('nav button').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const section = e.target.getAttribute('onclick').match(/'([^']+)'/)[1];
+                    showSection(section);
+                });
+            });
+
+            // Home page cards
+            document.querySelectorAll('#home > div.grid > div').forEach(card => {
+                card.style.cursor = 'pointer';
+            });
+
+            // Initialize flashcards
+            if(document.getElementById('flashcard')) {
+                updateFlashcard();
+            }
+        });
+    </script>
+</body>
+</html>
